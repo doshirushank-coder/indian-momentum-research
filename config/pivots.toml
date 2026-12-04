@@ -1,0 +1,208 @@
+# Count announced cash-equity sessions strictly after today through month end.
+forecast_window_sessions = 7
+
+# Revisions are applied from known_on. Use the first full date when the
+# announcement is known to have been made after the market close.
+revisions = [
+  { day = 2012-01-07, known_on = 2012-01-04, session = true, source = "https://www.isesec.com/Content/InternalCirculars" },
+  { day = 2012-03-03, known_on = 2012-02-17, session = true, source = "https://www.isesec.com/Content/InternalCirculars" },
+  { day = 2012-04-28, known_on = 2012-04-17, session = true, source = "https://www.isesec.com/Admin/Circular/2012CNS5.pdf" },
+  { day = 2012-09-08, known_on = 2012-08-24, session = true, source = "https://www.hindustantimes.com/business/bse-nse-to-hold-special-trading-session-today/story-uYENqABL5jR93xiiLepejJ_amp.html" },
+  { day = 2013-05-11, known_on = 2013-05-02, session = true, source = "https://www.isesec.com/Content/InternalCirculars" },
+  { day = 2013-11-14, known_on = 2013-11-13, session = true, source = "https://www.niftyindices.com/Press_Release/ind_prs13112013.pdf" },
+  { day = 2013-11-15, known_on = 2013-11-13, session = false, source = "https://www.niftyindices.com/Press_Release/ind_prs13112013.pdf" },
+  { day = 2014-03-22, known_on = 2014-03-20, session = true, source = "https://www.cse-india.com/upload/CSE%20Notices%20%26%20Circulars/2014/Notice200314_4.htm" },
+  { day = 2014-04-24, known_on = 2014-04-04, session = false, source = "https://www.business-standard.com/article/markets/markets-to-be-closed-on-apr-24-owing-to-elections-114040301123_1.html" },
+  { day = 2014-10-15, known_on = 2014-10-11, session = false, source = "https://www.msei.in/SX-Content/Circulars/2014/October/Circular-2276.pdf" },
+  { day = 2015-02-28, known_on = 2015-02-21, session = true, source = "https://zerodha.com/marketintel/bulletin/52900/markets-to-remain-open-on-saturday-feb-28th-2015-presentation-of-union-budget" },
+  { day = 2019-04-29, known_on = 2019-03-26, session = false, source = "https://www.steelcitynettrade.com/Circulars/Transaction%20Holiday%20on%20April%2029%2C%202019.pdf" },
+  { day = 2019-10-21, known_on = 2019-10-07, session = false, source = "https://www.steelcitynettrade.com/Circulars/Trading%20Holiday%20on%20October%2021%2C%202019%20on%20account%20of%20General%20Assembly%20Elections.pdf" },
+  { day = 2020-02-01, known_on = 2020-01-22, session = true, source = "https://www.achiieversequitiesltd.com/wp-content/uploads/2019/04/Live-trading-session.pdf" },
+  { day = 2023-06-28, known_on = 2023-06-27, session = true, source = "https://nsearchives.nseindia.com/content/circulars/CMPT57296.pdf" },
+  { day = 2023-06-29, known_on = 2023-06-27, session = false, source = "https://nsearchives.nseindia.com/content/circulars/CMPT57296.pdf" },
+  { day = 2024-01-20, known_on = 2023-12-28, session = true, source = "https://nsearchives.nseindia.com/content/circulars/MSD59999.pdf" },
+  { day = 2024-01-22, known_on = 2024-01-20, session = false, source = "https://nsearchives.nseindia.com/content/circulars/CMPT60343.pdf" },
+  { day = 2024-03-02, known_on = 2024-02-14, session = true, source = "https://nsearchives.nseindia.com/content/circulars/MSD60677.pdf" },
+  { day = 2024-05-18, known_on = 2024-05-07, session = true, source = "https://nsearchives.nseindia.com/content/circulars/MSD61893.pdf" },
+  { day = 2024-05-20, known_on = 2024-04-08, session = false, source = "https://nsearchives.nseindia.com/content/circulars/CMTR61518.pdf" },
+  { day = 2024-11-20, known_on = 2024-11-08, session = false, source = "https://nsearchives.nseindia.com/content/circulars/CMTR64960.pdf" },
+  { day = 2025-02-01, known_on = 2024-12-23, session = true, source = "https://nsearchives.nseindia.com/content/circulars/CMTR65729.pdf" },
+  { day = 2026-01-15, known_on = 2026-01-12, session = false, source = "https://nsearchives.nseindia.com/content/circulars/CMTR72260.pdf" },
+  { day = 2026-02-01, known_on = 2026-01-16, session = true, source = "https://nsearchives.nseindia.com/content/circulars/CMTR72349.pdf" },
+]
+
+# Annual NSE Capital Market circulars. Special sessions listed here were
+# announced with the annual baseline, including Muhurat trading.
+
+[calendar.2011]
+known_on = 2010-11-22
+circular = "NSE/CMTR/16348"
+source = "https://www.isesec.com/Admin/Circular/20114899.pdf"
+holidays = [
+  2011-01-26, 2011-03-02, 2011-04-12, 2011-04-14, 2011-04-22, 2011-08-15,
+  2011-08-31, 2011-09-01, 2011-10-06, 2011-10-27, 2011-11-07, 2011-11-10,
+  2011-12-06,
+]
+special_sessions = [2011-10-26]
+
+[calendar.2012]
+known_on = 2011-12-09
+circular = "NSE/CMTR/19539"
+source = "https://www.isesec.com/Admin/Circular/20111069.pdf"
+holidays = [
+  2012-01-26, 2012-02-20, 2012-03-08, 2012-04-05, 2012-04-06, 2012-05-01,
+  2012-08-15, 2012-08-20, 2012-09-19, 2012-10-02, 2012-10-24, 2012-11-14,
+  2012-11-28, 2012-12-25,
+]
+special_sessions = [2012-11-13]
+
+[calendar.2013]
+known_on = 2012-12-17
+circular = "NSE/CMTR/22317"
+source = "https://www.rrfinance.com/Downloads/ZIP_Files/Common/NSE%20Trading%20Holidays%202013.pdf"
+holidays = [
+  2013-03-27, 2013-03-29, 2013-04-19, 2013-04-24, 2013-05-01, 2013-08-09,
+  2013-08-15, 2013-09-09, 2013-10-02, 2013-10-16, 2013-11-04, 2013-11-14,
+  2013-12-25,
+]
+special_sessions = [2013-11-03]
+
+[calendar.2014]
+known_on = 2013-12-20
+circular = "NSE/CMTR/25326"
+source = "https://nsearchives.nseindia.com/content/circulars/CMTR25326.pdf"
+holidays = [
+  2014-02-27, 2014-03-17, 2014-04-08, 2014-04-14, 2014-04-18, 2014-05-01,
+  2014-07-29, 2014-08-15, 2014-08-29, 2014-10-02, 2014-10-03, 2014-10-06,
+  2014-10-24, 2014-11-04, 2014-11-06, 2014-12-25,
+]
+special_sessions = [2014-10-23]
+
+[calendar.2015]
+known_on = 2014-12-12
+circular = "NSE/CMTR/28337"
+source = "https://nsearchives.nseindia.com/content/circulars/CMTR28337.pdf"
+holidays = [
+  2015-01-26, 2015-02-17, 2015-03-06, 2015-04-02, 2015-04-03, 2015-04-14,
+  2015-05-01, 2015-09-17, 2015-09-25, 2015-10-02, 2015-10-22, 2015-11-12,
+  2015-11-25, 2015-12-25,
+]
+special_sessions = [2015-11-11]
+
+[calendar.2016]
+known_on = 2015-12-07
+circular = "NSE/CMTR/31297"
+source = "https://vardhamancapital.co.in/downloads/vcapital_download/Trading%20Holidays%20for%20the%20Year%202016.pdf"
+holidays = [
+  2016-01-26, 2016-03-07, 2016-03-24, 2016-03-25, 2016-04-14, 2016-04-15,
+  2016-04-19, 2016-07-06, 2016-08-15, 2016-09-05, 2016-09-13, 2016-10-11,
+  2016-10-12, 2016-10-31, 2016-11-14,
+]
+special_sessions = [2016-10-30]
+
+[calendar.2017]
+known_on = 2016-12-05
+circular = "NSE/CMTR/33746"
+source = "https://nsearchives.nseindia.com/content/circulars/CMTR33746.pdf"
+holidays = [
+  2017-01-26, 2017-02-24, 2017-03-13, 2017-04-04, 2017-04-14, 2017-05-01,
+  2017-06-26, 2017-08-15, 2017-08-25, 2017-10-02, 2017-10-20, 2017-12-25,
+]
+special_sessions = [2017-10-19]
+
+[calendar.2018]
+known_on = 2017-12-12
+circular = "NSE/CMTR/36475"
+source = "https://nsearchives.nseindia.com/content/circulars/CMTR36475.pdf"
+holidays = [
+  2018-01-26, 2018-02-13, 2018-03-02, 2018-03-29, 2018-03-30, 2018-05-01,
+  2018-08-15, 2018-08-22, 2018-09-13, 2018-09-20, 2018-10-02, 2018-10-18,
+  2018-11-08, 2018-11-23, 2018-12-25,
+]
+special_sessions = [2018-11-07]
+
+[calendar.2019]
+known_on = 2018-12-07
+circular = "NSE/CMTR/39612"
+source = "https://nsearchives.nseindia.com/content/circulars/CMTR39612.pdf"
+holidays = [
+  2019-03-04, 2019-03-21, 2019-04-17, 2019-04-19, 2019-05-01, 2019-06-05,
+  2019-08-12, 2019-08-15, 2019-09-02, 2019-09-10, 2019-10-02, 2019-10-08,
+  2019-10-28, 2019-11-12, 2019-12-25,
+]
+special_sessions = [2019-10-27]
+
+[calendar.2020]
+known_on = 2019-12-11
+circular = "NSE/CMTR/42877"
+source = "https://nsearchives.nseindia.com/content/circulars/CMTR42877.pdf"
+holidays = [
+  2020-02-21, 2020-03-10, 2020-04-02, 2020-04-06, 2020-04-10, 2020-04-14,
+  2020-05-01, 2020-05-25, 2020-10-02, 2020-11-16, 2020-11-30, 2020-12-25,
+]
+special_sessions = [2020-11-14]
+
+[calendar.2021]
+known_on = 2020-12-11
+circular = "NSE/CMTR/46623"
+source = "https://nsearchives.nseindia.com/content/circulars/CMTR46623.pdf"
+holidays = [
+  2021-01-26, 2021-03-11, 2021-03-29, 2021-04-02, 2021-04-14, 2021-04-21,
+  2021-05-13, 2021-07-21, 2021-08-19, 2021-09-10, 2021-10-15, 2021-11-05,
+  2021-11-19,
+]
+special_sessions = [2021-11-04]
+
+[calendar.2022]
+known_on = 2021-12-10
+circular = "NSE/CMTR/50560"
+source = "https://nsearchives.nseindia.com/content/circulars/CMTR50560.pdf"
+holidays = [
+  2022-01-26, 2022-03-01, 2022-03-18, 2022-04-14, 2022-04-15, 2022-05-03,
+  2022-08-09, 2022-08-15, 2022-08-31, 2022-10-05, 2022-10-26, 2022-11-08,
+]
+special_sessions = [2022-10-24]
+
+[calendar.2023]
+known_on = 2022-12-08
+circular = "NSE/CMTR/54757"
+source = "https://nsearchives.nseindia.com/content/circulars/CMTR54757.pdf"
+holidays = [
+  2023-01-26, 2023-03-07, 2023-03-30, 2023-04-04, 2023-04-07, 2023-04-14,
+  2023-05-01, 2023-06-28, 2023-08-15, 2023-09-19, 2023-10-02, 2023-10-24,
+  2023-11-14, 2023-11-27, 2023-12-25,
+]
+special_sessions = [2023-11-12]
+
+[calendar.2024]
+known_on = 2023-12-12
+circular = "NSE/CMTR/59722"
+source = "https://nsearchives.nseindia.com/content/circulars/CMTR59722.pdf"
+holidays = [
+  2024-01-26, 2024-03-08, 2024-03-25, 2024-03-29, 2024-04-11, 2024-04-17,
+  2024-05-01, 2024-06-17, 2024-07-17, 2024-08-15, 2024-10-02, 2024-11-15,
+  2024-12-25,
+]
+special_sessions = [2024-11-01]
+
+[calendar.2025]
+known_on = 2024-12-13
+circular = "NSE/CMTR/65587"
+source = "https://nsearchives.nseindia.com/content/circulars/CMTR65587.pdf"
+holidays = [
+  2025-02-26, 2025-03-14, 2025-03-31, 2025-04-10, 2025-04-14, 2025-04-18,
+  2025-05-01, 2025-08-15, 2025-08-27, 2025-10-02, 2025-10-22, 2025-11-05,
+  2025-12-25,
+]
+special_sessions = [2025-10-21]
+
+[calendar.2026]
+known_on = 2025-12-12
+circular = "NSE/CMTR/71775"
+source = "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf"
+holidays = [
+  2026-01-26, 2026-03-03, 2026-03-26, 2026-03-31, 2026-04-03, 2026-04-14,
+  2026-05-01, 2026-05-28, 2026-06-26, 2026-09-14, 2026-10-02, 2026-10-20,
+  2026-11-10, 2026-11-24, 2026-12-25,
+]
+special_sessions = [2026-11-08]

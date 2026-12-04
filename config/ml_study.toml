@@ -1,0 +1,147 @@
+# ML study settings (docs/methodology.md; decided 2026-11-29, docs/methodology.md the study rules). Cutoff: config/research.toml
+# ml_study_cutoff (2025-11-23) — study rows and their label windows end on or before it.
+
+[fixed]                      # not tested
+max_loss = 0.08              # every stop capped at 8% below entry
+min_reward_risk = 2.0        # a stop/target pair is valid for a candidate only if RR >= 2 at entry
+exclude_bands = [2, 5]       # no 2% / 5% price-band stocks
+exit_below_ema50 = true      # a close below the 50 EMA exits at the next open
+
+[candidates]
+support_band = 0.03          # close within 0-3% above a support
+supports = ["channel_lower", "rider", "pivot_P", "ema_21", "wma_50", "ema_50"]
+universe = "the liquidity universe"
+
+[stage2]                     # broad gate; stricter conditions are factors, not gates
+sma = 200
+rising_bars = 20             # SMA200 today > SMA200 20 bars ago
+ema = 50                     # EMA50 > SMA200
+max_from_52w_high = 0.25     # close within 25% of the 52-week high
+
+[labels]
+horizon = 60                 # sessions
+stops_atr = [1.0, 1.5, 2.0, 2.5]
+stop_next_average = true     # plus: close below the next average (as the setup screener)
+targets_atr = [2.0, 3.0, 4.0, 5.0]
+targets_pivot = ["R1", "R2", "R3"]
+forward_returns = [20, 60]
+same_day = "stop_first"
+min_atr_pct_50 = 0.0125      # decided 2026-12-01: no trade if the 50-day average ATR% < 1.25% (the pattern detectors gate); entry open >= target = no trade
+min_risk_atr = 1.0           # decided 2026-12-01 (review §14): every stop >= 1 x ATR below the signal close; next-average stop widened
+costs = "delivery"        # R after Zerodha delivery costs + slippage
+slippage_bps = 5
+pair_selection = "inside_training_fold"   # the 35-pair table is information only
+
+[breadth]
+above_ema50 = true           # % of the liquidity universe above its 50 EMA
+rs_line_new_high = true      # % of the liquidity universe with an RS-line new high
+sector_rs_threshold = 80     # per sector: % of the sector's stocks with RS > 80
+
+[validation]
+# 5 even blocks over 2012-01-01 -> ml_study_cutoff; each start inclusive, next start exclusive.
+blocks = [2012-01-01, 2014-10-12, 2017-07-23, 2020-05-03, 2023-02-12]
+purge_sessions = 60          # both sides of every test block (label horizon)
+walk_forward_years = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]   # train before Y, test Y (2025: to the cutoff)
+errors = "episode_clustered" # standard errors clustered by episode (and date)
+episode_report = "first_day" # expected R also on one entry per episode
+
+[patterns]                   # thresholds configurable; manually reviewed (the pattern detectors). All point-in-time.
+# Base: swing top = highest high of the last 40 bars, >= 8 bars, closes within 12%.
+base_lookback = 40
+base_min_bars = 8
+base_max_depth = 0.12
+# --- v2 after the reviewed reviews (the pattern reviews, 2026-11-30) ---
+# Base context (review §2: a base is a factor, not a setup): uptrend = close > EMA50 > SMA200 and EMA21 > EMA50;
+# strong red day (rule refinement 1) = red, volume >= 2x its 20-day average and a drop > 1 ATR; breakout = first close
+# above the base's swing top, with RVOL (volume / 20-day average) recorded; >= 1.0 is the reviewed minimum.
+strong_red_rvol = 2.0
+breakout_min_rvol = 1.0
+# Flag & pole (reviews §4 and §7), tuned on 37 labelled cases (results/ml/pattern_cases.md): all 4 must-detect flags
+# (VLSFINANCE 2015, IGARASHI 2014, KEI 2019, KOPRAN 2014) and 29/37 overall. Pole: >= 20% within <= 15 bars,
+# >= 1.5%/bar, path efficiency >= 0.6, and clean — no pullback of more than 5% inside the move (§7: "a consolidation
+# or a few red days ... is not a pole"; a red-day cap did not help beyond this). Flag: from 5 bars after the fully
+# developed pole, any slope (§7: up, down or messy), tight: pole height >= 3.5x the flag's channel width, retrace <= 50%, both measured on closes (tightness, not wicks).
+pole_min_gain = 0.20
+pole_max_bars = 15
+pole_min_bars = 2
+pole_min_gain_per_bar = 0.015
+pole_min_efficiency = 0.60
+pole_max_pullback = 0.05
+pole_max_red_days = 99
+pole_flag_ratio = 3.5
+flag_min_bars = 5
+flag_max_bars = 25
+flag_max_retrace = 0.50
+flag_max_slope = 1.0
+flag_on_closes = true
+# Double bottom (review §3): bottoms = the two lowest, similar troughs (no lower low between them; each lowest of its
+# side); 6-260 bars apart; within 3%; middle peak >= max(8%, 2 x ATR%) above them (tuned on the reviewed 16 verified
+# double-bottom cases: 11/16; 3 x ATR% gave 9/16); >= 10% decline into the first
+# bottom; breakout close above the middle peak within 40 bars of the second bottom; overlapping -> keep the longer one.
+db_pivot_bars = 3
+db_min_gap = 6
+db_max_gap = 120
+# Review §13: no price-similarity rule — the 3% limit was a placeholder, removed (set db_tolerance to a
+# number to restore one). A clear W, possibly tilted: the line through the two bottoms and the line through the two tops
+# (high before bottom 1 -> middle peak) must drift apart by <= 3 x ATR over the pattern (guidance, so lenient).
+# Bottoms on wick lows. On 37 labelled cases: 12/18 found, 8/19 rejected.
+db_align_atr = 3.0
+db_min_span_sessions = 10     # review §14: the W (from the high where it starts to the breakout) spans >= 2 weeks
+db_min_rise = 0.08
+db_min_rise_atr = 2.0
+db_prior_decline = 0.10
+db_max_wait = 40
+# Review §8 (tuned on 34 labelled cases, balanced accuracy: 10/15 double bottoms found, 8/19 non-DBs rejected): a clear W
+# — each leg (decline into bottom 1, rise to the peak, fall to bottom 2) >= 2 x ATR; a sharp middle peak (at most half
+# of the bars between the bottoms within the top quarter of the W); bottoms at most 120 bars apart. Factors stored:
+# db_near_top (peak within 15% of the 52-week high), db_weekly (weekly-visible W, approximation), db_heavy_red (a red day
+# with volume above the preceding green days), db_min_leg_atr.
+db_leg_atr = 2.0
+db_peak_max_flat_share = 0.5
+# Inverse head and shoulders (reviews §3, §9), tuned on 29 labelled cases (balanced): 12/13 non-patterns rejected
+# (was 2/13), 5/13 of the reviewed pattern windows and 2/3 marked positives found. Head >= 5% below both shoulders;
+# shoulders within 8%, each lowest point of its side; every leg >= 1.5 x ATR; neckline peaks <= 40 bars apart;
+# span <= 260; breakout close above the neckline within 40 bars. Factors: ihs_grade (clear/okay/loose by smallest leg in
+# ATRs), ihs_weekly, ihs_min_leg_atr.
+ihs_pivot_bars = 3
+ihs_head_depth = 0.05
+ihs_shoulder_tol = 0.08
+ihs_leg_atr = 1.5
+ihs_max_neck_span = 40
+ihs_min_segment = 3
+ihs_max_span = 260
+ihs_max_wait = 40
+# Horizontal resistance (reviews §5, §10), tuned on 21 section-10 cases (11/15 confirmed, 2/4 broad must-detect:
+# FIBERWEB, VGUARD found; ITC's line starts Dec 2014, MARICO missed): bodies, not wicks (body top = max(open, close));
+# >= 3 confirmed swing highs (3 bars each side) of the body top within +-3%, spanning >= 20 bars, the first touch within the last 750 bars (broad resistances: ITC,
+# MARICO); level = the highest body top in the zone; the line runs from the first touch until a close above it; only at
+# a top (level within 3% of the 52-week high body top).
+res_pivot_bars = 3
+res_lookback = 750
+res_tolerance = 0.03
+res_break_tolerance = 0.0
+res_min_touches = 3
+res_min_span = 20
+res_top_window = 252
+res_top_tolerance = 0.03
+# Volatility gate (review §10, "avoid stocks below 2 ATR"): every pattern event needs the 50-day average ATR% >= 2%.
+# Measured on the 50-day average because MARICO (1.95%) and ITC (2.14%) are confirmed broad resistances near the limit;
+# `efficiency_60` (net move / path over 60 bars) is stored to catch choppy non-movers like CRSL (ATR% 2.5-8% in our data).
+min_atr_pct = 0.0125          # decided 2026-12-01: lowered from 2% (keeps the confirmed large-cap bases)
+# Downward-sloping resistance (review §5): >= 3 confirmed lower swing highs within 2% of a falling line, spanning >= 20
+# bars within the last 250, no close above the line since its first touch; event = the day it is established.
+dres_pivot_bars = 5
+dres_lookback = 250
+dres_tolerance = 0.02
+dres_min_touches = 3
+dres_min_span = 20
+# Review §11 (15 of 20 charts accepted): the five rejected lines were near flat (total fall 1-3% except DBOL) — the line
+# must have fallen >= 5% since its first touch (19/20 of the reviewed charts right; DBOL still fires). Fitted on wicks:
+# body tops (the §10 rule) would reject 6 of the 15 lines the reviewer accepted as drawn, so bodies stay optional.
+dres_min_fall = 0.05
+dres_use_bodies = true        # decided 2026-12-01: bodies, avoid wicks (rejects 6 of the 15 lines accepted on wicks)
+
+[factors]
+pattern_lookback_sessions = 5  # include the signal close and this many preceding market sessions
+fake_breakout_sessions = 3    # first through third session AFTER the breakout
+heavy_red_rvol = 2.0          # inclusive multiple of the trailing 20-bar average, including today

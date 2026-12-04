@@ -1,0 +1,10 @@
+# The exit simulator strategy variants. Delivery charges and slippage come from the backtest engine.
+[simulator]
+slots = 10
+hard_stop_pct = 0.08           # base = variant A (wider stops) since 2026-11-28; was 0.06
+trail_start = "5pct"          # "5pct", "6pct", "4atr"
+atr_multiple = 4.0
+r3_too_far_pct = 0.25         # alternatives 0.20 and 0.30
+r2_action = "book_half"       # "book_half" or "trail_only"
+fake_breakout_fill = "close"  # "close" or "next_open"
+max_per_group = 4             # at most 4 stocks per sector; 0 = no cap

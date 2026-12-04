@@ -1,0 +1,22 @@
+[volume]
+pocket_pivot_days = 10
+# Optional filters for comparison with TradingView. Zero disables each filter.
+pocket_pivot_close_sma_days = 0
+pocket_pivot_min_vol_vs_avg = 0.0
+volume_average_days = 50
+relative_volume_days = 20
+up_down_days = 50
+# Provisional definition of dry volume, since the strategy gives no numerical threshold.
+dry_up_max_rvol = 0.5
+strong_red_min_rvol = 2.0
+strong_red_days = [20, 40]
+year_days = 252
+shakeout_wma_days = 50
+atr_days = 14
+fake_breakout_atr_multiple = 1.5
+fake_breakout_max_rvol = 1.5
+# Base for the 'in the base' flags: swing top = highest high of the last 40 bars,
+# at least 8 bars long, every close since the top within 12% below the top's high.
+base_lookback = 40
+base_min_bars = 8
+base_max_depth = 0.12

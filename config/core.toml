@@ -1,0 +1,14 @@
+# Lengths count bars on the input timeframe unless the name states otherwise.
+ema_lengths = [10, 14, 20, 21, 50, 100, 200, 500]
+wma_lengths = [50]
+sma_lengths = [50, 200]
+atr_length = 14
+extension_sma_length = 50
+volume_lengths = [20, 50]
+relative_volume_length = 20
+traded_value_days = 30
+high_weeks = 52
+
+# The stack requires each adjacent pair to be strictly descending.
+stack = ["ema_10", "ema_14", "ema_21", "wma_50", "ema_50", "ema_100", "ema_200"]
+cross = ["wma_50", "ema_50"]

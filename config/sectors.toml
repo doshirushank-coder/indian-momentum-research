@@ -1,0 +1,19 @@
+# The sector map labels. Labels: the Sector column of a ChartsMaze screener export
+# (data/raw/sectors/chartsmaze_screener_2026-11-28.csv, decision 2026-11-28), symbol -> ISIN via the securities list master. Only true NSE sector indices are mapped; anything else (or an unlabelled
+# stock) uses its size index for the market filter.
+[industry_to_index]
+"Automobile and Auto Components" = "NIFTY AUTO"
+"Financial Services" = "NIFTY FIN SERVICE"
+"Healthcare" = "NIFTY HEALTHCARE"
+"Chemicals" = "NIFTY CHEMICALS"
+"Fast Moving Consumer Goods" = "NIFTY FMCG"
+"Information Technology" = "NIFTY IT"
+"Consumer Durables" = "NIFTY CONSR DURBL"
+"Metals & Mining" = "NIFTY METAL"
+"Realty" = "NIFTY REALTY"
+"Oil Gas & Consumable Fuels" = "NIFTY OIL AND GAS"
+"Media Entertainment & Publication" = "NIFTY MEDIA"
+"Power" = "NIFTY ENERGY"
+"FMCG" = "NIFTY FMCG"
+"Auto" = "NIFTY AUTO"
+"Oil, Gas & Consumable fuels" = "NIFTY OIL AND GAS"

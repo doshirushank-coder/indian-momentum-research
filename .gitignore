@@ -1,0 +1,30 @@
+# market data and generated outputs (never committed)
+/data/
+*.parquet
+*.joblib
+*.sqlite
+
+# secrets
+.env
+.env.*
+*token*
+kite_*.json
+
+# logs, caches, environments
+*.log
+logs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+
+# documents and presentations
+*.pdf
+*.pptx
+*.key
+*.docx

@@ -1,0 +1,12 @@
+pandas
+numpy
+pyarrow
+duckdb
+kiteconnect
+requests
+python-dotenv
+pytest
+scikit-learn
+lightgbm
+statsmodels
+matplotlib

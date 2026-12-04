@@ -1,0 +1,187 @@
+# Research settings shared by every module. See docs/methodology.md "Research cutoff and holdout".
+
+# Last date used for research, training, tuning and backtests: the last date complete on both
+# NSE and BSE. Data after it is the holdout, for final out-of-sample tests only.
+research_cutoff = 2026-11-23
+
+# ML study (docs/methodology.md, decided 2026-11-29): its own, earlier cutoff. Study rows AND their label windows must
+# end on or before it; 2025-11-24 .. research_cutoff is the study's holdout (semi-clean: earlier backtests saw it).
+ml_study_cutoff = 2025-11-23
+
+[indices]
+# Daily index series to download (Kite "EXCHANGE:SYMBOL"). Index volume is 0 on Kite.
+symbols = [
+    "NSE:NIFTY 50",
+    "NSE:NIFTY 500",
+    "NSE:INDIA VIX",
+    # Main NSE sector indices
+    "NSE:NIFTY AUTO",
+    "NSE:NIFTY BANK",
+    "NSE:NIFTY CONSR DURBL",
+    "NSE:NIFTY ENERGY",
+    "NSE:NIFTY FIN SERVICE",
+    "NSE:NIFTY FMCG",
+    "NSE:NIFTY HEALTHCARE",
+    "NSE:NIFTY IT",
+    "NSE:NIFTY MEDIA",
+    "NSE:NIFTY METAL",
+    "NSE:NIFTY OIL AND GAS",
+    "NSE:NIFTY PHARMA",
+    "NSE:NIFTY PSU BANK",
+    "NSE:NIFTY PVT BANK",
+    "NSE:NIFTY REALTY",
+]
+
+[hourly]
+# Kite's last hourly candle (15:15-15:30) is a 15-minute stub. When true, hourly research drops it, so
+# every stock has the same 6 full hourly bars per day. The daily candle keeps the true close and volume.
+drop_closing_stub = true
+
+[stitch]
+volume_warmup_sessions = 60
+median_gap = 0.005
+single_day_gap = 0.05
+# First NSE sessions, including the switch. Only positive like-basis close pairs count.
+overlap_sessions = 20
+min_overlap_pairs = 5
+max_ratio_deviation = 0.02
+
+# Archive close / adjusted BSE close. A step must be visible between adjacent
+# pairs and in the median levels on either side (up to archive_min_pairs each).
+archive_min_pairs = 5
+archive_step_ratio = 1.20
+# Within each segment, at least 90% of pairs must be within 10% of the median,
+# and every pair within 20%. An unresolved segment rejects the entire fill.
+archive_required_share = 0.90
+archive_pair_tolerance = 0.10
+archive_max_deviation = 0.20
+# Count intervening exchange-wide NSE sessions, excluding both trading endpoints.
+archive_gap_sessions = 60
+
+[quality]
+stale_sessions = 5
+extreme_return = 0.50
+break_days = 60
+restructure_multiple = 3.0
+volume_factor_tolerance = 4.0
+terms_price_tolerance = 0.15
+reversion_tolerance = 0.10
+max_neighbor_days = 7
+action_return_threshold = 0.10
+sample_seed = 20261126
+
+# Corroborate the 2015-01-01 Kite NSE shift with dated NSE archive and Kite BSE pairs.
+level_window_days = 14
+level_pairs = 5
+level_archive_tolerance = 0.02
+level_bse_tolerance = 0.08
+
+[strategy_indices]
+# The sector and size indices: every other NSE equity index on Kite (sector, thematic, size), for the strategy's market filter.
+symbols = [
+    "NSE:NIFTY 100",
+    "NSE:NIFTY 200",
+    "NSE:NIFTY ALPHA 50",
+    "NSE:NIFTY ALPHALOWVOL",
+    "NSE:NIFTY AQL 30",
+    "NSE:NIFTY AQLV 30",
+    "NSE:NIFTY CAPITAL MKT",
+    "NSE:NIFTY CEMENT",
+    "NSE:NIFTY CHEMICALS",
+    "NSE:NIFTY COMMODITIES",
+    "NSE:NIFTY CONSUMPTION",
+    "NSE:NIFTY CORE HOUSING",
+    "NSE:NIFTY CORP MAATR",
+    "NSE:NIFTY CPSE",
+    "NSE:NIFTY DIV OPPS 50",
+    "NSE:NIFTY EV",
+    "NSE:NIFTY FINSEREXBNK",
+    "NSE:NIFTY FINSRV25 50",
+    "NSE:NIFTY FPI 150",
+    "NSE:NIFTY GROWSECT 15",
+    "NSE:NIFTY HIGHBETA 50",
+    "NSE:NIFTY HOUSING",
+    "NSE:NIFTY IND DEFENCE",
+    "NSE:NIFTY IND DIGITAL",
+    "NSE:NIFTY IND TOURISM",
+    "NSE:NIFTY INDIA MFG",
+    "NSE:NIFTY INFRA",
+    "NSE:NIFTY INFRALOG",
+    "NSE:NIFTY INTERNET",
+    "NSE:NIFTY IPO",
+    "NSE:NIFTY LARGEMID250",
+    "NSE:NIFTY LOW VOL 50",
+    "NSE:NIFTY M150 QLTY50",
+    "NSE:NIFTY MICROCAP250",
+    "NSE:NIFTY MID LIQ 15",
+    "NSE:NIFTY MID SELECT",
+    "NSE:NIFTY MIDCAP 100",
+    "NSE:NIFTY MIDCAP 150",
+    "NSE:NIFTY MIDCAP 50",
+    "NSE:NIFTY MIDSMALL 50 50",
+    "NSE:NIFTY MIDSML 400",
+    "NSE:NIFTY MIDSML HLTH",
+    "NSE:NIFTY MNC",
+    "NSE:NIFTY MOBILITY",
+    "NSE:NIFTY MS FIN SERV",
+    "NSE:NIFTY MS IND CONS",
+    "NSE:NIFTY MS IT TELCM",
+    "NSE:NIFTY MULTI INFRA",
+    "NSE:NIFTY MULTI MFG",
+    "NSE:NIFTY MULTI MQ 50",
+    "NSE:NIFTY NEW CONSUMP",
+    "NSE:NIFTY NEXT 50",
+    "NSE:NIFTY NONCYC CONS",
+    "NSE:NIFTY PSE",
+    "NSE:NIFTY QLTY LV 30",
+    "NSE:NIFTY RAILWAYS PSU",
+    "NSE:NIFTY REITS REALTY",
+    "NSE:NIFTY RURAL",
+    "NSE:NIFTY SERV SECTOR",
+    "NSE:NIFTY SHARIAH 25",
+    "NSE:NIFTY SMALLCAP 500",
+    "NSE:NIFTY SME EMERGE",
+    "NSE:NIFTY SML250 Q50",
+    "NSE:NIFTY SMLCAP 100",
+    "NSE:NIFTY SMLCAP 250",
+    "NSE:NIFTY SMLCAP 50",
+    "NSE:NIFTY TATA 25 CAP",
+    "NSE:NIFTY TMMQ 50",
+    "NSE:NIFTY TOP 10 EW",
+    "NSE:NIFTY TOP 15 EW",
+    "NSE:NIFTY TOP 20 EW",
+    "NSE:NIFTY TOTAL MKT",
+    "NSE:NIFTY TRANS LOGIS",
+    "NSE:NIFTY WAVES",
+    "NSE:NIFTY100 ALPHA 30",
+    "NSE:NIFTY100 ENHANCED ESG",
+    "NSE:NIFTY100 EQL WGT",
+    "NSE:NIFTY100 ESG",
+    "NSE:NIFTY100 LIQ 15",
+    "NSE:NIFTY100 LOWVOL30",
+    "NSE:NIFTY100 QUALTY30",
+    "NSE:NIFTY100ESGSECLDR",
+    "NSE:NIFTY200 ALPHA 30",
+    "NSE:NIFTY200 QUALTY30",
+    "NSE:NIFTY200 VALUE 30",
+    "NSE:NIFTY200MOMENTM30",
+    "NSE:NIFTY50 DIV POINT",
+    "NSE:NIFTY50 EQL WGT",
+    "NSE:NIFTY50 SHARIAH",
+    "NSE:NIFTY50 VALUE 20",
+    "NSE:NIFTY500 EQUAL WEIGHT",
+    "NSE:NIFTY500 FLEXICAP",
+    "NSE:NIFTY500 HEALTH",
+    "NSE:NIFTY500 LMS EQL",
+    "NSE:NIFTY500 LOWVOL50",
+    "NSE:NIFTY500 MQVLV50",
+    "NSE:NIFTY500 MULTICAP",
+    "NSE:NIFTY500 QLTY50",
+    "NSE:NIFTY500 SHARIAH",
+    "NSE:NIFTY500 VALUE 50",
+    "NSE:NIFTY500MOMENTM50",
+    "NSE:NIFTYCONGLOMERATE",
+    "NSE:NIFTYM150MOMNTM50",
+    "NSE:NIFTYMS400 MQ 100",
+    "NSE:NIFTYSML250MQ 100",
+]

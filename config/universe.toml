@@ -1,0 +1,20 @@
+# The liquidity universe. Rupee thresholds are nominal; percentiles are derived once on the reference
+# date (`python -m src.universe calibrate`) and stored here so reruns give the same universe.
+entry_inr = 30_000_000        # ₹3 crore
+exit_inr = 20_000_000         # ₹2 crore
+floor_inr = 2_500_000         # ₹25 lakh/day, always applied (nominal)
+window_sessions = 60          # liquidity = median traded value over this many market sessions up to t-1
+min_history_rows = 60         # a stock needs this many own candles before t (zero-volume candles count)
+active_sessions = 20          # in the ranking population only if it traded (volume > 0) in the last N sessions
+include_sme = false           # SME stocks are out while they are SME (data kept)
+unknown_segment_is_sme = false  # rows with an unknown board (mostly BSE main board) count as main board
+
+# Price bands (circuit limits). Exclusion is off by default so both versions can be compared.
+exclude_bands = []            # e.g. [2] or [2, 5] to drop stocks in the 2% / 5% bands
+band_lookback_sessions = 60   # inferred band: evidence from the last N sessions up to t-1
+band_min_hits = 2             # closes at exactly ±band needed (and no larger move in the window)
+
+# Set by `calibrate` (do not edit by hand).
+reference_date = 2026-11-23
+entry_percentile = 0.7173758022343713
+exit_percentile = 0.684811029236986

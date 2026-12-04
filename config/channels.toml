@@ -1,0 +1,35 @@
+# The channel fit and rider (docs/methodology.md).
+[channel]
+lookback = 400          # bars
+min_bars = 40
+min_age = 40            # a start pivot low must be at least this many bars old
+pivot_bars = 5          # pivot low: lower than this many lows on each side
+ignore_last_lows = 3    # the newest lows can't move the lower band
+min_travel = 1.8        # widths travelled (slope x length / width)
+max_width_atr = 9.0     # channel width <= this x ATR(14)
+swing_bars = 3          # rider swing low: lower than this many lows on each side
+rider_touches = 3
+rider_window = 60
+touch_below = 0.04
+touch_above = 0.045
+
+# The channel tuning (2026-11-29): tuned to hand-drawn reference channels (data/labels/channel_labels_2026-11-29.csv; geometry and
+# scale only). Used by the ML study (the factor table); the strategy base (the setup screener-the strategy backtest) keeps [channel] unless the reviewer decides otherwise.
+# Report: results/ml/channel_tuning.md.
+[channel_tuned]
+lookback = 400
+min_bars = 40
+min_age = 20
+pivot_bars = 5
+ignore_last_lows = 3
+min_travel = 1.8
+max_width_atr = 12.0
+swing_bars = 3
+rider_touches = 3
+rider_window = 60
+touch_below = 0.04
+touch_above = 0.045
+start_rule = "travel"
+scale_rule = "log_bias"
+log_bias = 1.25
+break_share = 0.05

@@ -1,0 +1,25 @@
+# Resident individual equity delivery, using the current schedule throughout history.
+# Source https://zerodha.com/charges/ (2026-11-26). Rates are rupees per rupee
+# of actual fill value. Estimates retain precision until reporting and omit
+# contract-note rounding and the minimum contract-note charge.
+brokerage = 0.0
+stt = 0.001
+sebi = 0.000001
+gst = 0.18
+stamp_buy = 0.00015
+# Once per scrip sold on a session, inclusive of GST.
+dp_sell_inr = 15.34
+# Research assumption for adverse execution, basis points per side.
+slippage_bps = 5.0
+
+# Use the dated tariff key for BSE special groups. BSE means the standard rate.
+[exchange]
+NSE = 0.0000307
+BSE = 0.0000375
+BSE_X_XT_Z_ZP = 0.001
+BSE_SS_ST = 0.01
+BSE_M_MT_TS_MS = 0.0000275
+
+# Investor Protection Fund Trust fee, also subject to GST.
+[ipft]
+NSE = 0.000000001
